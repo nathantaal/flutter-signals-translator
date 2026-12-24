@@ -1,3 +1,8 @@
+## 1.0.1
+
+* Example: use `material_ui`, and fix the `selectordinal` card showing as
+  failed in languages other than English. No API changes.
+
 ## 1.0.0
 
 * Initial release, at parity with signals_translator 1.0.0.

@@ -1,3 +1,7 @@
+## 1.0.1
+
+* No changes; released together with the adapter packages.
+
 ## 1.0.0
 
 * Initial release. Extracted from signals_translator 0.1.0.

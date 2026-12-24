@@ -1,3 +1,8 @@
+## 1.0.1
+
+* Example: use `material_ui`, and fix the `selectordinal` card showing as
+  failed in languages other than English. No API changes.
+
 ## 1.0.0
 
 ### BREAKING

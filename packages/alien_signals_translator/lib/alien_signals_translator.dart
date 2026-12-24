@@ -2,9 +2,9 @@ import 'package:alien_signals/alien_signals.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:signals_translator_core/signals_translator_core.dart';
 
-/// Translator backed by `alien_signals`. Read translations inside oref's
-/// `SignalBuilder` (or `watch(context, ...)`) so widgets rebuild when the
-/// locale changes.
+/// Translator backed by `alien_signals`. Read translations inside an
+/// oref `Computed` passed to a `ValueListenableBuilder` so widgets rebuild when
+/// the locale changes.
 class SignalTranslator extends TranslatorCore {
   factory SignalTranslator() => _current;
 

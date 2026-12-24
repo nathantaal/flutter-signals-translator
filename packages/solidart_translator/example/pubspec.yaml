@@ -4,7 +4,7 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.11.0
+  sdk: ^3.13.0
 
 dependencies:
   flutter:
@@ -14,6 +14,7 @@ dependencies:
     path: ../../../tool/example_translations
   flutter_solidart: ^2.7.4
   solidart_translator: ^1.0.0
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:

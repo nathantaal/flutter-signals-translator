@@ -14,5 +14,12 @@ updates:
       - "/packages/alien_signals_translator/example"
       - "/packages/solidart_translator"
       - "/packages/solidart_translator/example"
+      - "/tool/translator_conformance"
     schedule:
       interval: "weekly"
+    # The packages, examples and conformance suite share dependencies, so one
+    # pull request updates them together.
+    groups:
+      pub:
+        patterns:
+          - "*"
