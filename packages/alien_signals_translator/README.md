@@ -53,7 +53,7 @@ Licensed under a MIT License.
 3. Add the following to your `pubspec.yaml` file:
 ```yaml
 dependencies:
-  alien_signals_translator: ^1.0.0
+  alien_signals_translator: ^1.0.1
   oref: ^3.1.0
 
   [...]
