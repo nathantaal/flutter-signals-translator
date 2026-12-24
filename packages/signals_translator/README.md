@@ -53,7 +53,7 @@ Licensed under a MIT License.
 3. Add the following to your `pubspec.yaml` file:
 ```yaml
 dependencies:
-  signals_translator: ^1.0.0
+  signals_translator: ^1.0.1
 
   [...]
 

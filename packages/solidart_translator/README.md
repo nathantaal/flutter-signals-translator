@@ -53,7 +53,7 @@ Licensed under a MIT License.
 3. Add the following to your `pubspec.yaml` file:
 ```yaml
 dependencies:
-  solidart_translator: ^1.0.0
+  solidart_translator: ^1.0.1
   flutter_solidart: ^2.7.4
 
   [...]
