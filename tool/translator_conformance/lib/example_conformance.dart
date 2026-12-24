@@ -5,8 +5,8 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Binds the example suite to one example app.
@@ -52,9 +52,9 @@ void runExampleConformance(ExampleHarness h) {
 
   test('every locale offered by the example defines all keys from en.json', () {
     Set<String> keysOf(String locale) {
-      final json =
-          jsonDecode(File('$_translationsDir/$locale.json').readAsStringSync())
-              as Map<String, dynamic>;
+      final json = jsonDecode(
+        File('$_translationsDir/$locale.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
       return (json['translations'] as Map<String, dynamic>).keys.toSet();
     }
 
@@ -96,6 +96,20 @@ void runExampleConformance(ExampleHarness h) {
       findsAtLeastNWidgets(1),
     );
   });
+
+  for (final language in ['English', 'English (UK)', 'Dutch', 'Spanish']) {
+    testWidgets('every ICU edge case passes in $language', (tester) async {
+      _tallView(tester);
+      await tester.pumpWidget(MaterialApp(home: h.buildIcuScreen()));
+      await tester.tap(find.widgetWithText(ElevatedButton, language));
+      await _settle(tester);
+
+      // The list builds lazily; the last card proves they were all built.
+      expect(find.text('plural offset'), findsOneWidget);
+      expect(find.byIcon(Icons.check_circle), findsWidgets);
+      expect(find.byIcon(Icons.cancel), findsNothing);
+    });
+  }
 
   testWidgets('home screen switches language from the dropdown', (
     tester,

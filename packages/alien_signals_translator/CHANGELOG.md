@@ -1,3 +1,11 @@
+## 1.0.1
+
+* The README and example now use oref 3, which removed `SignalBuilder`: read
+  translations in a `Computed` passed to a `ValueListenableBuilder` (requires
+  Flutter 3.50+). No API changes; oref 2.x with `SignalBuilder` still works.
+* Example: use `material_ui`, and fix the `selectordinal` card showing as
+  failed in languages other than English.
+
 ## 1.0.0
 
 * Initial release, at parity with signals_translator 1.0.0.

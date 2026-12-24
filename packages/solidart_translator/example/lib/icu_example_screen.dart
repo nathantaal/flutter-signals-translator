@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_solidart/flutter_solidart.dart';
 import 'package:solidart_translator/solidart_translator.dart';
 
@@ -250,10 +250,10 @@ class _IcuExampleScreenState extends State<IcuExampleScreen> {
       '2 items',
     ),
     _icuCase(
-      'selectordinal (English ordinal suffixes)',
+      'selectordinal: only English has ordinal rules, others select "other"',
       '{0, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}',
       ['22'],
-      '22nd',
+      _ordinalRulesAreEnglish() ? '22nd' : '22th',
     ),
     _icuCase(
       'plural offset',
@@ -275,6 +275,12 @@ class _IcuExampleScreenState extends State<IcuExampleScreen> {
     expected: expected,
     actual: _attempt(() => tlvm(template, values)),
   );
+}
+
+bool _ordinalRulesAreEnglish() {
+  final translator = SignalTranslator();
+  final locale = translator.activeLocale ?? translator.resolvedLocale;
+  return locale.split('_').first == 'en';
 }
 
 String _attempt(String Function() translate) {

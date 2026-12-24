@@ -5,6 +5,7 @@ version: 1.0.0+1
 
 environment:
   sdk: ^3.13.0
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
@@ -12,9 +13,10 @@ dependencies:
   cupertino_icons: ^2.0.0
   example_translations:
     path: ../../../tool/example_translations
-  alien_signals: ^2.4.0
+  alien_signals: ^2.5.2
   alien_signals_translator: ^1.0.0
-  oref: ^2.10.0
+  oref: ^3.1.0
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:

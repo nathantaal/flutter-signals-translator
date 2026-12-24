@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:alien_signals/alien_signals.dart' show signal;
-import 'package:oref/oref.dart' show SignalBuilder;
+import 'package:oref/oref.dart' show Computed;
 import 'package:alien_signals_translator/alien_signals_translator.dart';
 
 class IcuExampleScreen extends StatefulWidget {
@@ -35,167 +35,170 @@ class _IcuExampleScreenState extends State<IcuExampleScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return SignalBuilder(
-      builder: (context) => Scaffold(
-        appBar: AppBar(title: Text(tl('ICU Examples'))),
-        body: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            _LangSwitcher(),
-            const SizedBox(height: 16),
+    return ValueListenableBuilder(
+      valueListenable: Computed(
+        () => Scaffold(
+          appBar: AppBar(title: Text(tl('ICU Examples'))),
+          body: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              _LangSwitcher(),
+              const SizedBox(height: 16),
 
-            // --- plural: exact match + verb agreement ---
-            _SectionCard(
-              title: 'Plural — inbox_count',
-              subtitle:
-                  'Uses =0 exact match and # token.\n'
-                  'Key: "You have {0, plural, =0 {no messages} one {# message} other {# messages}} in your inbox."',
-              result: tlv('inbox_count', _inboxCount().toString()),
-              controls: _CounterRow(
-                label: 'messages',
-                value: _inboxCount(),
-                onDecrement: () {
-                  if (_inboxCount() > 0) {
-                    _inboxCount.set(_inboxCount() - 1);
-                  }
-                },
-                onIncrement: () => _inboxCount.set(_inboxCount() + 1),
+              // --- plural: exact match + verb agreement ---
+              _SectionCard(
+                title: 'Plural — inbox_count',
+                subtitle:
+                    'Uses =0 exact match and # token.\n'
+                    'Key: "You have {0, plural, =0 {no messages} one {# message} other {# messages}} in your inbox."',
+                result: tlv('inbox_count', _inboxCount().toString()),
+                controls: _CounterRow(
+                  label: 'messages',
+                  value: _inboxCount(),
+                  onDecrement: () {
+                    if (_inboxCount() > 0) {
+                      _inboxCount.set(_inboxCount() - 1);
+                    }
+                  },
+                  onIncrement: () => _inboxCount.set(_inboxCount() + 1),
+                ),
               ),
-            ),
-            const SizedBox(height: 12),
-
-            // --- plural: verb agreement (is/are) ---
-            _SectionCard(
-              title: 'Plural — winner_announcement',
-              subtitle:
-                  'Verb agrees with count ("is" vs "are").\n'
-                  'Key: "There {0, plural, one {is # winner} other {are # winners}}!"',
-              result: tlv('winner_announcement', _winnerCount().toString()),
-              controls: _CounterRow(
-                label: 'winners',
-                value: _winnerCount(),
-                onDecrement: () {
-                  if (_winnerCount() > 0) {
-                    _winnerCount.set(_winnerCount() - 1);
-                  }
-                },
-                onIncrement: () => _winnerCount.set(_winnerCount() + 1),
-              ),
-            ),
-            const SizedBox(height: 12),
-
-            // --- multiple ICU blocks in one string ---
-            _SectionCard(
-              title: 'Multiple plurals — cart_summary',
-              subtitle:
-                  'Two independent {N, plural, ...} blocks in one string.\n'
-                  'Key: "Your cart has {0, plural, ...} and {1, plural, ...} applied."',
-              result: tlvm('cart_summary', [
-                _cartItems().toString(),
-                _cartCoupons().toString(),
-              ]),
-              controls: Column(
-                children: [
-                  _CounterRow(
-                    label: 'items',
-                    value: _cartItems(),
-                    onDecrement: () {
-                      if (_cartItems() > 0) {
-                        _cartItems.set(_cartItems() - 1);
-                      }
-                    },
-                    onIncrement: () => _cartItems.set(_cartItems() + 1),
-                  ),
-                  _CounterRow(
-                    label: 'coupons',
-                    value: _cartCoupons(),
-                    onDecrement: () {
-                      if (_cartCoupons() > 0) {
-                        _cartCoupons.set(_cartCoupons() - 1);
-                      }
-                    },
-                    onIncrement: () => _cartCoupons.set(_cartCoupons() + 1),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 12),
-
-            // --- select: gender ---
-            _SectionCard(
-              title: 'Select — reaction',
-              subtitle:
-                  'Chooses a form based on a non-numeric value.\n'
-                  'Key: "{0, select, female {She} male {He} other {They}} liked your post."',
-              result: tlv('reaction', _gender()),
-              controls: Row(
-                children: [
-                  for (final g in ['female', 'male', 'other'])
-                    Padding(
-                      padding: const EdgeInsets.only(right: 8),
-                      child: ChoiceChip(
-                        label: Text(g),
-                        selected: _gender() == g,
-                        onSelected: (_) => _gender.set(g),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 12),
-
-            // --- plural + regular {N} variable ---
-            _SectionCard(
-              title: 'Plural + variable — search_results',
-              subtitle:
-                  'ICU block and a regular {N} variable in the same string.\n'
-                  'Key: "Found {0, plural, ...} for "{1}"."',
-              result: tlvm('search_results', [
-                _searchCount().toString(),
-                _searchQuery(),
-              ]),
-              controls: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _CounterRow(
-                    label: 'results',
-                    value: _searchCount(),
-                    onDecrement: () {
-                      if (_searchCount() > 0) {
-                        _searchCount.set(_searchCount() - 1);
-                      }
-                    },
-                    onIncrement: () => _searchCount.set(_searchCount() + 1),
-                  ),
-                  TextField(
-                    decoration: const InputDecoration(
-                      labelText: 'search query',
-                      isDense: true,
-                    ),
-                    onChanged: (v) => _searchQuery.set(v),
-                    controller: _searchController,
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 24),
-
-            Text('Edge cases', style: Theme.of(context).textTheme.titleLarge),
-            const SizedBox(height: 4),
-            Text(
-              'Each card compares the expected output with what the resolver '
-              'returns. Locale-specific plural rules (fr/pl/ru/ar) and the '
-              'ready future are covered by unit tests only.',
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-            const SizedBox(height: 12),
-            for (final edgeCase in _edgeCases()) ...[
-              _EdgeCaseCard(edgeCase: edgeCase),
               const SizedBox(height: 12),
+
+              // --- plural: verb agreement (is/are) ---
+              _SectionCard(
+                title: 'Plural — winner_announcement',
+                subtitle:
+                    'Verb agrees with count ("is" vs "are").\n'
+                    'Key: "There {0, plural, one {is # winner} other {are # winners}}!"',
+                result: tlv('winner_announcement', _winnerCount().toString()),
+                controls: _CounterRow(
+                  label: 'winners',
+                  value: _winnerCount(),
+                  onDecrement: () {
+                    if (_winnerCount() > 0) {
+                      _winnerCount.set(_winnerCount() - 1);
+                    }
+                  },
+                  onIncrement: () => _winnerCount.set(_winnerCount() + 1),
+                ),
+              ),
+              const SizedBox(height: 12),
+
+              // --- multiple ICU blocks in one string ---
+              _SectionCard(
+                title: 'Multiple plurals — cart_summary',
+                subtitle:
+                    'Two independent {N, plural, ...} blocks in one string.\n'
+                    'Key: "Your cart has {0, plural, ...} and {1, plural, ...} applied."',
+                result: tlvm('cart_summary', [
+                  _cartItems().toString(),
+                  _cartCoupons().toString(),
+                ]),
+                controls: Column(
+                  children: [
+                    _CounterRow(
+                      label: 'items',
+                      value: _cartItems(),
+                      onDecrement: () {
+                        if (_cartItems() > 0) {
+                          _cartItems.set(_cartItems() - 1);
+                        }
+                      },
+                      onIncrement: () => _cartItems.set(_cartItems() + 1),
+                    ),
+                    _CounterRow(
+                      label: 'coupons',
+                      value: _cartCoupons(),
+                      onDecrement: () {
+                        if (_cartCoupons() > 0) {
+                          _cartCoupons.set(_cartCoupons() - 1);
+                        }
+                      },
+                      onIncrement: () => _cartCoupons.set(_cartCoupons() + 1),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
+
+              // --- select: gender ---
+              _SectionCard(
+                title: 'Select — reaction',
+                subtitle:
+                    'Chooses a form based on a non-numeric value.\n'
+                    'Key: "{0, select, female {She} male {He} other {They}} liked your post."',
+                result: tlv('reaction', _gender()),
+                controls: Row(
+                  children: [
+                    for (final g in ['female', 'male', 'other'])
+                      Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: ChoiceChip(
+                          label: Text(g),
+                          selected: _gender() == g,
+                          onSelected: (_) => _gender.set(g),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
+
+              // --- plural + regular {N} variable ---
+              _SectionCard(
+                title: 'Plural + variable — search_results',
+                subtitle:
+                    'ICU block and a regular {N} variable in the same string.\n'
+                    'Key: "Found {0, plural, ...} for "{1}"."',
+                result: tlvm('search_results', [
+                  _searchCount().toString(),
+                  _searchQuery(),
+                ]),
+                controls: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _CounterRow(
+                      label: 'results',
+                      value: _searchCount(),
+                      onDecrement: () {
+                        if (_searchCount() > 0) {
+                          _searchCount.set(_searchCount() - 1);
+                        }
+                      },
+                      onIncrement: () => _searchCount.set(_searchCount() + 1),
+                    ),
+                    TextField(
+                      decoration: const InputDecoration(
+                        labelText: 'search query',
+                        isDense: true,
+                      ),
+                      onChanged: (v) => _searchQuery.set(v),
+                      controller: _searchController,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 24),
+
+              Text('Edge cases', style: Theme.of(context).textTheme.titleLarge),
+              const SizedBox(height: 4),
+              Text(
+                'Each card compares the expected output with what the resolver '
+                'returns. Locale-specific plural rules (fr/pl/ru/ar) and the '
+                'ready future are covered by unit tests only.',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: 12),
+              for (final edgeCase in _edgeCases()) ...[
+                _EdgeCaseCard(edgeCase: edgeCase),
+                const SizedBox(height: 12),
+              ],
             ],
-          ],
+          ),
         ),
       ),
+      builder: (_, screen, _) => screen,
     );
   }
 
@@ -251,10 +254,10 @@ class _IcuExampleScreenState extends State<IcuExampleScreen> {
       '2 items',
     ),
     _icuCase(
-      'selectordinal (English ordinal suffixes)',
+      'selectordinal: only English has ordinal rules, others select "other"',
       '{0, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}',
       ['22'],
-      '22nd',
+      _ordinalRulesAreEnglish() ? '22nd' : '22th',
     ),
     _icuCase(
       'plural offset',
@@ -276,6 +279,12 @@ class _IcuExampleScreenState extends State<IcuExampleScreen> {
     expected: expected,
     actual: _attempt(() => tlvm(template, values)),
   );
+}
+
+bool _ordinalRulesAreEnglish() {
+  final translator = SignalTranslator();
+  final locale = translator.activeLocale ?? translator.resolvedLocale;
+  return locale.split('_').first == 'en';
 }
 
 String _attempt(String Function() translate) {

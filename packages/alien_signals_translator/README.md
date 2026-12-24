@@ -16,7 +16,7 @@ identical API:
 | Framework | Package | Rebuild widget |
 |---|---|---|
 | signals | `signals_translator` | `SignalBuilder` (signals_flutter) |
-| alien_signals | `alien_signals_translator` | `SignalBuilder` (oref) |
+| alien_signals | `alien_signals_translator` | `ValueListenableBuilder` + `Computed` (oref) |
 | solidart | `solidart_translator` | `SignalBuilder` (flutter_solidart) |
 
 ## License
@@ -34,7 +34,7 @@ Licensed under a MIT License.
 
 ## Getting started
 ### important
-1. All the components that use translations must read them inside oref's `SignalBuilder` (or `watch(context, ...)`). oref only tracks signals it creates when you read them in a bare `build()`, and this package's signals come from alien_signals, so always use `SignalBuilder`.
+1. All the components that use translations must read them inside an oref `Computed` passed to a `ValueListenableBuilder`. A translation read in a bare `build()` is not tracked, so the widget would not rebuild when the locale changes. Still on oref 2.x? Use its `SignalBuilder` instead; oref 3 removed it.
 1. Text widgets cannot be constants anymore, since their Signals. Although this completely logical, it might have some impact on performance.
 
 ### Steps
@@ -54,7 +54,7 @@ Licensed under a MIT License.
 ```yaml
 dependencies:
   alien_signals_translator: ^1.0.0
-  oref: ^2.10.0
+  oref: ^3.1.0
 
   [...]
 
@@ -62,17 +62,18 @@ flutter:
   assets:
     - assets/translations/
 ```
-oref requires Dart 3.13 / Flutter 3.47.
+oref 3 with `ValueListenableBuilder` requires Dart 3.13 / Flutter 3.50.
 
 Then run `flutter pub get` to install the package.
 
 4. Add a widget that needs translating
 ```dart
 import 'package:alien_signals_translator/alien_signals_translator.dart';
-import 'package:oref/oref.dart' show SignalBuilder;
+import 'package:oref/oref.dart' show Computed;
 
-SignalBuilder(
-  builder: (context) => Text(tl('example translation')),
+ValueListenableBuilder(
+  valueListenable: Computed(() => tl('example translation')),
+  builder: (context, text, _) => Text(text),
 );
 ```
 

@@ -16,7 +16,7 @@ identical API:
 | Framework | Package | Rebuild widget |
 |---|---|---|
 | signals | `signals_translator` | `SignalBuilder` (signals_flutter) |
-| alien_signals | `alien_signals_translator` | `SignalBuilder` (oref) |
+| alien_signals | `alien_signals_translator` | `ValueListenableBuilder` + `Computed` (oref) |
 | solidart | `solidart_translator` | `SignalBuilder` (flutter_solidart) |
 
 ## License

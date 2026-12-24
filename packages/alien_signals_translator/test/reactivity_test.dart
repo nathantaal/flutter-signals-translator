@@ -2,14 +2,17 @@ import 'package:alien_signals/alien_signals.dart' show effect;
 import 'package:alien_signals_translator/alien_signals_translator.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:oref/oref.dart' show SignalBuilder;
+import 'package:oref/oref.dart' show Computed;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:translator_conformance/translator_conformance.dart';
 
 Widget _wrap(Widget child) =>
     Directionality(textDirection: TextDirection.ltr, child: child);
 
-Widget _hello() => SignalBuilder(builder: (_) => Text(tl('hello')));
+Widget _hello() => ValueListenableBuilder(
+  valueListenable: Computed(() => tl('hello')),
+  builder: (_, text, _) => Text(text),
+);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -61,15 +64,16 @@ void main() {
     ]);
   });
 
-  testWidgets('oref SignalBuilder rebuilds when the locale changes', (
-    tester,
-  ) async {
-    await tester.pumpWidget(_wrap(_hello()));
-    expect(find.text('hello'), findsOneWidget);
-    await tester.runAsync(() => SignalTranslator().loadLocale('nl'));
-    await tester.pump();
-    expect(find.text('Hallo'), findsOneWidget);
-  });
+  testWidgets(
+    'oref Computed rebuilds a ValueListenableBuilder when the locale changes',
+    (tester) async {
+      await tester.pumpWidget(_wrap(_hello()));
+      expect(find.text('hello'), findsOneWidget);
+      await tester.runAsync(() => SignalTranslator().loadLocale('nl'));
+      await tester.pump();
+      expect(find.text('Hallo'), findsOneWidget);
+    },
+  );
 
   testWidgets('state survives after the last rebuild widget unmounts', (
     tester,

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:oref/oref.dart' show SignalBuilder;
+import 'package:material_ui/material_ui.dart';
+import 'package:oref/oref.dart' show Computed;
 import 'package:alien_signals_translator/alien_signals_translator.dart';
 
 import 'icu_example_screen.dart';
@@ -9,8 +9,8 @@ class ExampleApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SignalBuilder(
-      builder: (context) {
+    return ValueListenableBuilder(
+      valueListenable: Computed(() {
         final translator = SignalTranslator();
         final localeOptions = <String, String>{
           'sys': 'System',
@@ -186,7 +186,8 @@ class ExampleApp extends StatelessWidget {
             ),
           ),
         );
-      },
+      }),
+      builder: (_, app, _) => app,
     );
   }
 }

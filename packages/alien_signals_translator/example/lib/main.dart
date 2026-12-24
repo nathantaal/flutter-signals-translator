@@ -1,5 +1,5 @@
 import 'package:example_translations/example_translations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:alien_signals_translator/alien_signals_translator.dart';
 
 import 'example_app.dart';

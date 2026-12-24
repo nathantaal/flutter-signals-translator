@@ -4,12 +4,14 @@
 
 import 'dart:async';
 import 'dart:convert';
-import 'package:flutter/material.dart';
+
+import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
 import 'package:signals_translator_core/signals_translator_core.dart';
+
 import 'harness.dart';
 
 class _FailingPreferencesStore extends InMemorySharedPreferencesStore {
@@ -141,16 +143,13 @@ void runTranslatorConformance(TranslatorHarness h) {
 
   group('basic translation lookups', () {
     // Test will fail if the system language is not English, which is as expected.
-    test(
-      'uses the default translations before a locale is explicitly loaded',
-      () {
-        // For the EN variant, there is chosen to stay native to the user so they
-        // can find there language easily.
-        expect(tl('Dutch'), 'Dutch');
-        expect(tl('English'), 'English');
-        expect(tl('Spanish'), 'Spanish');
-      },
-    );
+    test('uses the default translations before a locale is explicitly loaded', () {
+      // For the EN variant, there is chosen to stay native to the user so they
+      // can find there language easily.
+      expect(tl('Dutch'), 'Dutch');
+      expect(tl('English'), 'English');
+      expect(tl('Spanish'), 'Spanish');
+    });
 
     test(
       "defaults currentLocale to the 'sys' sentinel until something is chosen",
