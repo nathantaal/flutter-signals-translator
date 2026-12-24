@@ -14,7 +14,7 @@ dependencies:
     path: ../../../tool/example_translations
   alien_signals: ^2.4.0
   alien_signals_translator: ^1.0.0
-  oref: ^2.10.0
+  oref: ^3.1.0
 
 dev_dependencies:
   flutter_test:
