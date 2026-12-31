@@ -12,10 +12,11 @@ packages:
   alien_signals_translator:
     dependency: "direct main"
     description:
-      path: ".."
-      relative: true
-    source: path
-    version: "1.0.0"
+      name: alien_signals_translator
+      sha256: "263f6c7b7fd00a0ec029a393a0fb0e4eaa328f066d5cf46e27a4d3498470f751"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.1"
   async:
     dependency: transitive
     description:
@@ -326,10 +327,11 @@ packages:
   signals_translator_core:
     dependency: "direct overridden"
     description:
-      path: "../../signals_translator_core"
-      relative: true
-    source: path
-    version: "1.0.0"
+      name: signals_translator_core
+      sha256: "9ef414e8d011f1d761a7e317bf047a8788b0d2c8c8e9ec9fd90e58a375000352"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.1"
   sky_engine:
     dependency: transitive
     description: flutter
