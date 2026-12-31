@@ -351,17 +351,19 @@ packages:
   signals_translator:
     dependency: "direct main"
     description:
-      path: ".."
-      relative: true
-    source: path
-    version: "1.0.0"
+      name: signals_translator
+      sha256: "57dd54ecfd384d63982c57a382c29fd1b03cfb2714954752a6437a60da1625c3"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.1"
   signals_translator_core:
     dependency: "direct overridden"
     description:
-      path: "../../signals_translator_core"
-      relative: true
-    source: path
-    version: "1.0.0"
+      name: signals_translator_core
+      sha256: "9ef414e8d011f1d761a7e317bf047a8788b0d2c8c8e9ec9fd90e58a375000352"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.1"
   sky_engine:
     dependency: transitive
     description: flutter
